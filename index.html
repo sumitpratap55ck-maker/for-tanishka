@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanishka ❤️</title>
+    <!-- Romantic Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff9ec4, #ffc7dd, #ffd9ea);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Background Hearts */
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            animation: float 8s linear infinite;
+            z-index: -1;
+            user-select: none;
+        }
+        @keyframes float {
+            from { transform: translateY(110vh); }
+            to { transform: translateY(-20vh); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.2);
+            text-align: center;
+            width: min(90%, 500px);
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 { color: #e91e63; margin-bottom: 15px; }
+        
+        .pink-text {
+            color: #e91e63;
+            font-weight: bold;
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        .romantic-font {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: #d81b60;
+            margin-top: 15px;
+            line-height: 1.2;
+        }
+
+        p { font-size: 18px; margin: 10px 0; color: #444; }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        #yes, .btn-continue {
+            background: #e91e63;
+            color: white;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        #no { background: #888; color: white; position: relative; z-index: 10; }
+
+        .hidden { display: none; }
+
+        select {
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 12px;
+            margin: 10px;
+            border: 2px solid #ff9ec4;
+            width: 180px;
+        }
+
+        .teddy {
+            width: 160px;
+            margin: 10px auto;
+            display: block;
+            border-radius: 15px;
+        }
+
+        /* Video Styling */
+        .girl-video {
+            width: 100%;
+            max-height: 400px; /* Keeps it within the card */
+            border-radius: 20px;
+            border: 4px solid #e91e63;
+            margin-top: 10px;
+            background-color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: QUESTION -->
+    <div id="page1" class="card">
+        <h1>❤️ Tanishka ❤️</h1>
+        <p><b>Kya aap mere saath chaap khane chalegi? 😋❤️</b></p>
+        <button id="yes">Yes ❤️</button>
+        <button id="no">No 🙈</button>
+    </div>
+
+    <!-- PAGE 2: THANK YOU -->
+    <div id="page2" class="card hidden">
+        <h1>🥳 Hey Hey!</h1>
+        <p class="pink-text">Thank God you said yes! ❤️</p>
+        <img class="teddy" src="https://media1.tenor.com/m/X9Zz18u_7mIAAAAC/milk-and-mocha-bear-couple.gif" alt="Teddy">
+        <button class="btn-continue" onclick="navigateTo(3)">Continue ❤️</button>
+    </div>
+
+    <!-- PAGE 3: DATE/TIME -->
+    <div id="page3" class="card hidden">
+        <h1>Perfect! ❤️</h1>
+        <p>Pick a time that suits you:</p>
+        <label><b>Select Date</b></label><br>
+        <select id="date">
+            <option value="13 June">13 June</option>
+            <option value="14 June">14 June</option>
+        </select><br>
+        <label><b>Select Time</b></label><br>
+        <select id="time">
+            <option value="4:00 PM">4:00 PM</option>
+            <option value="5:00 PM">5:00 PM</option>
+        </select><br><br>
+        <button class="btn-continue" onclick="finishSelection()">Continue ❤️</button>
+    </div>
+
+    <!-- PAGE 4: SUMMARY -->
+    <div id="page4" class="card hidden">
+        <h1>Yay! I am so happy! ❤️</h1>
+        <img class="teddy" src="https://media1.tenor.com/m/90_N9Z9Y7E0AAAAC/mocha-dance.gif" alt="Teddy">
+        <p id="finalText" style="font-size: 22px; color: #e91e63;"></p>
+        <h2>😋 See you soon ❤️</h2>
+        <button class="btn-continue" onclick="playVideoPage()">One more thing... ❤️</button>
+    </div>
+
+    <!-- PAGE 5: VIDEO CLIP -->
+    <div id="page5" class="card hidden">
+        <video id="myVideo" class="girl-video" playsinline>
+            <source src="cutie.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="romantic-font">Yayy!! going out with this cutie. 🥰❤️</div>
+        <p style="margin-top: 15px; font-weight: bold; color: #e91e63;">See you soon, Tanishka!</p>
+    </div>
+
+    <script>
+        // Floating Hearts
+        for(let i=0; i<30; i++){
+            let h = document.createElement("div");
+            h.className = "heart";
+            h.innerHTML = "❤️";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.animationDuration = (4 + Math.random() * 6) + "s";
+            document.body.appendChild(h);
+        }
+
+        // No Button Logic
+        const noBtn = document.getElementById("no");
+        noBtn.addEventListener("click", function() {
+            noBtn.style.position = "fixed";
+            noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+            noBtn.style.top = Math.random() * (window.innerHeight - 80) + "px";
+        });
+
+        function navigateTo(pageNum) {
+            document.querySelectorAll('.card').forEach(card => card.classList.add('hidden'));
+            document.getElementById('page' + pageNum).classList.remove('hidden');
+        }
+
+        document.getElementById("yes").onclick = () => navigateTo(2);
+
+        function finishSelection() {
+            const d = document.getElementById("date").value;
+            const t = document.getElementById("time").value;
+            document.getElementById("finalText").innerHTML = `<b>${d}</b> at <b>${t}</b>`;
+            navigateTo(4);
+        }
+
+        // Function to play video and go to last page
+        function playVideoPage() {
+            navigateTo(5);
+            const video = document.getElementById('myVideo');
+            video.play(); // This starts the video with sound because it was triggered by a click
+        }
+    </script>
+</body>
+</html>
